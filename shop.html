@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -24,13 +25,16 @@
       border-radius: 8px;
     }
 
-    button {
+    button, .checkout-link {
       background: #111;
       color: white;
       padding: 12px 25px;
       border: none;
       border-radius: 5px;
       cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+      margin: 5px;
     }
   </style>
 </head>
@@ -46,7 +50,14 @@
     <h2>$25.00</h2>
 
     <button onclick="addToCart()">Add to Cart</button>
+
+    <br><br>
+
+    <a href="checkout.html" class="checkout-link">
+      Go to Checkout
+    </a>
   </div>
+
 <script>
   window.dataLayer = window.dataLayer || [];
 
@@ -65,28 +76,29 @@
       }]
     }
   });
+
   function addToCart() {
-  window.dataLayer = window.dataLayer || [];
+    window.dataLayer = window.dataLayer || [];
 
-  dataLayer.push({ ecommerce: null });
+    dataLayer.push({ ecommerce: null });
 
-  dataLayer.push({
-    event: "add_to_cart",
-    ecommerce: {
-      currency: "USD",
-      value: 25,
-      items: [{
-        item_id: "TSHIRT001",
-        item_name: "Classic Black T-Shirt",
-        price: 25,
-        quantity: 1
-      }]
-    }
-  });
+    dataLayer.push({
+      event: "add_to_cart",
+      ecommerce: {
+        currency: "USD",
+        value: 25,
+        items: [{
+          item_id: "TSHIRT001",
+          item_name: "Classic Black T-Shirt",
+          price: 25,
+          quantity: 1
+        }]
+      }
+    });
 
-  alert("Product added to cart!");
-}
+    alert("Product added to cart!");
+  }
 </script>
+
 </body>
 </html>
-
