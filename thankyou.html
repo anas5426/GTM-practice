@@ -17,5 +17,31 @@
   <p>Your order has been placed successfully.</p>
   <p>Order Total: $25.00</p>
 
+  <script>
+    const orderId = "ORDER1001";
+
+    if (!sessionStorage.getItem("purchase_" + orderId)) {
+
+      window.dataLayer.push({ ecommerce: null });
+
+      window.dataLayer.push({
+        event: "purchase",
+        ecommerce: {
+          transaction_id: orderId,
+          currency: "USD",
+          value: 25,
+          items: [{
+            item_id: "TSHIRT001",
+            item_name: "Classic Black T-Shirt",
+            price: 25,
+            quantity: 1
+          }]
+        }
+      });
+
+      sessionStorage.setItem("purchase_" + orderId, "true");
+    }
+  </script>
+
 </body>
 </html>
