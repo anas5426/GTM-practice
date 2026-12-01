@@ -45,7 +45,7 @@
     <p>Product ID: TSHIRT001</p>
     <h2>$25.00</h2>
 
-    <button>Add to Cart</button>
+    <button onclick="addToCart()">Add to Cart</button>
   </div>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -65,6 +65,27 @@
       }]
     }
   });
+  function addToCart() {
+  window.dataLayer = window.dataLayer || [];
+
+  dataLayer.push({ ecommerce: null });
+
+  dataLayer.push({
+    event: "add_to_cart",
+    ecommerce: {
+      currency: "USD",
+      value: 25,
+      items: [{
+        item_id: "TSHIRT001",
+        item_name: "Classic Black T-Shirt",
+        price: 25,
+        quantity: 1
+      }]
+    }
+  });
+
+  alert("Product added to cart!");
+}
 </script>
 </body>
 </html>
