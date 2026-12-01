@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout</title>
+</head>
+<body>
+
+  <h1>Checkout</h1>
+  <p>Classic Black T-Shirt</p>
+  <p>Price: $25.00</p>
+
+  <button onclick="beginCheckout()">Proceed to Checkout</button>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function beginCheckout() {
+      dataLayer.push({ ecommerce: null });
+
+      dataLayer.push({
+        event: "begin_checkout",
+        ecommerce: {
+          currency: "USD",
+          value: 25,
+          items: [{
+            item_id: "TSHIRT001",
+            item_name: "Classic Black T-Shirt",
+            price: 25,
+            quantity: 1
+          }]
+        }
+      });
+
+      window.location.href = "thankyou.html";
+    }
+  </script>
+
+</body>
+</html>
