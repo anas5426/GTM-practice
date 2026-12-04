@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Customer Support Form</title>
+</head>
+<body>
+
+<a href="index.html">Back to Home</a>
+<h1>Customer Support</h1>
+
+<form id="supportForm">
+
+<label>Name:</label><br>
+<input type="text" required><br><br>
+
+<label>Email:</label><br>
+<input type="email" required><br><br>
+
+<label>Message:</label><br>
+<textarea required></textarea><br><br>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+<p id="success" style="display:none;color:green;">
+Your message was submitted successfully!
+</p>
+
+<script>
+document.getElementById("supportForm")
+.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+document.getElementById("success").style.display = "block";
+
+this.reset();
+
+});
+</script>
+
+</body>
+</html>
