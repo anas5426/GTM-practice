@@ -34,16 +34,23 @@ Your message was submitted successfully!
 </p>
 
 <script>
+
 document.getElementById("supportForm")
 .addEventListener("submit", function(event) {
 
-event.preventDefault();
+  event.preventDefault();
 
-document.getElementById("success").style.display = "block";
+  document.getElementById("success").style.display = "block";
 
-this.reset();
+  window.dataLayer.push({
+    event: "form_submission_success",
+    form_name: "customer_support_form"
+  });
+
+  this.reset();
 
 });
+
 </script>
 
 </body>
