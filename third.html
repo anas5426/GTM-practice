@@ -26,6 +26,27 @@ height="500"
 frameborder="0"
 title="Newsletter Signup Form">
 </iframe>
+<script>
+window.addEventListener("message", function(event) {
+  if (event.origin !== "https://tally.so") return;
 
+  let data = event.data;
+
+  if (typeof data === "string") {
+    try {
+      data = JSON.parse(data);
+    } catch (e) {
+      return;
+    }
+  }
+
+  if (data && data.event === "Tally.FormSubmitted") {
+    window.dataLayer.push({
+      event: "form_submission_success",
+      form_name: "newsletter_signup_form"
+    });
+  }
+});
+</script>
 </body>
 </html>
