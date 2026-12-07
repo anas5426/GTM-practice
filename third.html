@@ -27,12 +27,35 @@ frameborder="0"
 title="Newsletter Signup Form">
 </iframe>
   
-<script>
+  <script>
 window.addEventListener("message", function(event) {
-  if (event.origin.includes("tally.so")) {
-    console.log("TALLY MESSAGE:", event.data);
+
+  if (!event.origin.includes("tally.so")) return;
+
+  let data = event.data;
+
+  if (typeof data === "string") {
+    try {
+      data = JSON.parse(data);
+    } catch (e) {
+      return;
+    }
   }
+
+  if (
+    data &&
+    data.event === "Tally.FormSubmitted" &&
+    data.payload &&
+    data.payload.formId === "db6YoN"
+  ) {
+    window.dataLayer.push({
+      event: "form_submission_success",
+      form_name: "newsletter_signup_form"
+    });
+  }
+
 });
 </script>
+  
 </body>
 </html>
