@@ -28,11 +28,10 @@ title="Newsletter Signup Form">
 </iframe>
   
 <script>
-window.addEventListener("Tally.FormSubmitted", function(event) {
-  window.dataLayer.push({
-    event: "form_submission_success",
-    form_name: "newsletter_signup_form"
-  });
+window.addEventListener("message", function(event) {
+  if (event.origin.includes("tally.so")) {
+    console.log("TALLY MESSAGE:", event.data);
+  }
 });
 </script>
 </body>
