@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABC Store | Home</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; color: #202124; background: #f7f8fa; }
+    header { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 16px 7%; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 22px; font-weight: 700; color: #1a73e8; }
+    nav a { color: #333; text-decoration: none; margin-left: 22px; }
+    main { max-width: 1050px; margin: 50px auto; padding: 0 22px; }
+    .hero { background: #eaf2ff; border-radius: 14px; padding: 52px 35px; text-align: center; }
+    h1 { margin-top: 0; font-size: 38px; }
+    .button { display: inline-block; border: 0; border-radius: 7px; background: #1a73e8; color: white; padding: 12px 20px; text-decoration: none; cursor: pointer; font-size: 15px; }
+    section { margin-top: 38px; }
+    .products { display: flex; gap: 18px; flex-wrap: wrap; }
+    .product { flex: 1 1 220px; background: white; border: 1px solid #e5e7eb; border-radius: 10px; padding: 22px; }
+    .product h3 { margin-top: 0; }
+    form { background: white; border: 1px solid #e5e7eb; border-radius: 10px; padding: 22px; max-width: 520px; }
+    input, textarea { display: block; width: 100%; margin: 10px 0 16px; padding: 11px; border: 1px solid #c9cdd3; border-radius: 6px; font: inherit; }
+    footer { text-align: center; color: #666; padding: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ABC Store</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="hero">
+      <h1>Welcome to ABC Store</h1>
+      <p>Everyday essentials. Simple style. Great value.</p>
+      <a class="button" href="#contact">Contact Us</a>
+    </div>
+
+    <section id="products">
+      <h2>Our Products</h2>
+      <div class="products">
+        <article class="product">
+          <h3>Classic T-Shirt</h3>
+          <p>Comfortable everyday wear.</p>
+          <strong>$25.00</strong>
+        </article>
+        <article class="product">
+          <h3>Casual Hoodie</h3>
+          <p>A relaxed fit for cooler days.</p>
+          <strong>$40.00</strong>
+        </article>
+        <article class="product">
+          <h3>Everyday Cap</h3>
+          <p>A simple finishing touch.</p>
+          <strong>$15.00</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>Have a question? Send us a message.</p>
+      <form id="contact-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your name">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Your message"></textarea>
+        <button class="button" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>© 2026 ABC Store — Practice website for analytics training.</footer>
+  <script>
+    // Practice-only form behavior. No data is sent or stored.
+    document.getElementById('contact-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      alert('Practice form submitted successfully!');
+    });
+  </script>
+</body>
+</html>
